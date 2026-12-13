@@ -1,0 +1,7 @@
+C:\Файлы\программы\Проекты\dz\bin\Debug\dz.exe.config
+C:\Файлы\программы\Проекты\dz\bin\Debug\dz.exe
+C:\Файлы\программы\Проекты\dz\bin\Debug\dz.pdb
+C:\Файлы\программы\Проекты\dz\obj\Debug\dz.csproj.AssemblyReference.cache
+C:\Файлы\программы\Проекты\dz\obj\Debug\dz.csproj.CoreCompileInputs.cache
+C:\Файлы\программы\Проекты\dz\obj\Debug\dz.exe
+C:\Файлы\программы\Проекты\dz\obj\Debug\dz.pdb
