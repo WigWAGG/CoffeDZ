@@ -11,11 +11,11 @@ namespace dz
     {
         abstract public class Coffee
         {
-            protected string name;
+            protected string title;
             protected double price;
-            protected uint standardCalories;
-            protected uint syrope;
-            protected uint espresso;
+            protected ushort standardCalories;
+            protected ushort syrup;
+            protected ushort espresso;
             public abstract void PrintInfo();
             public abstract void Аdditives(ushort view, ushort count);
 
@@ -25,36 +25,36 @@ namespace dz
         {
             public Raf()
             {
-                base.name = "Раф";
+                base.title = "Раф";
                 base.price = 349;
                 base.standardCalories = 195;
-                base.syrope = 0;
+                base.syrup = 0;
                 base.espresso = 0;
 
             }
             public override void PrintInfo()
             {
-                if (syrope != 0 && espresso != 0)
-                    Console.WriteLine($"Информация о кофе\nНазвание: {name}\nЦена: {price}\nКалорийность: {standardCalories}\nПорций сиропа: {syrope}\nПорций эспрессо: {espresso}");
-                if (syrope != 0 && espresso == 0)
-                    Console.WriteLine($"Информация о кофе\nНазвание: {name}\nЦена: {price}\nКалорийность: {standardCalories}\nПорций сиропа: {syrope}");
-                if (syrope == 0 && espresso != 0)
-                    Console.WriteLine($"Информация о кофе\nНазвание: {name}\nЦена: {price}\nКалорийность: {standardCalories}\nПорций эспрессо: {espresso}");
-                if (syrope == 0 && espresso == 0)
-                    Console.WriteLine($"Информация о кофе\nНазвание: {name}\nЦена: {price}\nКалорийность: {standardCalories}");
+                if (syrup != 0 && espresso != 0)
+                    Console.WriteLine($"Информация о кофе\nНазвание: {title}\nЦена: {price}\nКалорийность: {standardCalories}\nПорций сиропа: {syrup}\nПорций эспрессо: {espresso}");
+                if (syrup != 0 && espresso == 0)
+                    Console.WriteLine($"Информация о кофе\nНазвание: {title}\nЦена: {price}\nКалорийность: {standardCalories}\nПорций сиропа: {syrup}");
+                if (syrup == 0 && espresso != 0)
+                    Console.WriteLine($"Информация о кофе\nНазвание: {title}\nЦена: {price}\nКалорийность: {standardCalories}\nПорций эспрессо: {espresso}");
+                if (syrup == 0 && espresso == 0)
+                    Console.WriteLine($"Информация о кофе\nНазвание: {title}\nЦена: {price}\nКалорийность: {standardCalories}");
             }
             public override void Аdditives(ushort view, ushort count)
             {
                 if (view == 1)
                 {
                     price += (35 * count);
-                    standardCalories += (35 * (uint)count);
-                    syrope += count;
+                    standardCalories += (ushort)(35 * count);
+                    syrup += count;
                 }
                 if (view == 2)
                 {
                     price += (60 * count);
-                    standardCalories += (7 * (uint)count);
+                    standardCalories += (ushort)(7 * count);
                     espresso += count;
                 }
             }
@@ -64,36 +64,36 @@ namespace dz
         {
             public Latte()
             {
-                base.name = "Латте";
+                base.title = "Латте";
                 base.price = 320;
                 base.standardCalories = 150;
-                base.syrope = 0;
+                base.syrup = 0;
                 base.espresso = 0;
 
             }
             public override void PrintInfo()
             {
-                if (syrope != 0 && espresso != 0)
-                    Console.WriteLine($"Информация о кофе\nНазвание: {name}\nЦена: {price}\nКалорийность: {standardCalories}\nПорций сиропа: {syrope}\nПорций эспрессо: {espresso}");
-                if (syrope != 0 && espresso == 0)
-                    Console.WriteLine($"Информация о кофе\nНазвание: {name}\nЦена: {price}\nКалорийность: {standardCalories}\nПорций сиропа: {syrope}");
-                if (syrope == 0 && espresso != 0)
-                    Console.WriteLine($"Информация о кофе\nНазвание: {name}\nЦена: {price}\nКалорийность: {standardCalories}\nПорций эспрессо: {espresso}");
-                if (syrope == 0 && espresso == 0)
-                    Console.WriteLine($"Информация о кофе\nНазвание: {name}\nЦена: {price}\nКалорийность: {standardCalories}");
+                if (syrup != 0 && espresso != 0)
+                    Console.WriteLine($"Информация о кофе\nНазвание: {title}\nЦена: {price}\nКалорийность: {standardCalories}\nПорций сиропа: {syrup}\nПорций эспрессо: {espresso}");
+                if (syrup != 0 && espresso == 0)
+                    Console.WriteLine($"Информация о кофе\nНазвание: {title}\nЦена: {price}\nКалорийность: {standardCalories}\nПорций сиропа: {syrup}");
+                if (syrup == 0 && espresso != 0)
+                    Console.WriteLine($"Информация о кофе\nНазвание: {title}\nЦена: {price}\nКалорийность: {standardCalories}\nПорций эспрессо: {espresso}");
+                if (syrup == 0 && espresso == 0)
+                    Console.WriteLine($"Информация о кофе\nНазвание: {title}\nЦена: {price}\nКалорийность: {standardCalories}");
             }
             public override void Аdditives(ushort view, ushort count)
             {
                 if (view == 1)
                 {
                     price += (35 * count);
-                    standardCalories += (35 * (uint)count);
-                    syrope += count;
+                    standardCalories += (ushort)(35 * count);
+                    syrup += count;
                 }
                 if (view == 2)
                 {
                     price += (60 * count);
-                    standardCalories += (7 * (uint)count);
+                    standardCalories += (ushort)(7 * count);
                     espresso += count;
                 }
             }
@@ -104,7 +104,7 @@ namespace dz
             {
                 Console.Clear();
                 Console.ForegroundColor = ConsoleColor.Green;
-                ushort countSyrope = 0, countEspresso = 0, answer, additives;
+                ushort countSyrup = 0, countEspresso = 0, answer, additives;
                 string answerАdditives;
                 Coffee сoffee1 = null;
                 Console.WriteLine("Здравствуйте, какое кофе вы хотите?\n1.Раф \n2.Латте");
@@ -133,8 +133,8 @@ namespace dz
                     if (additives == 1)
                     {
                         Console.WriteLine("Сколько порций сиропа?");
-                        countSyrope = UInt16.Parse(Console.ReadLine());
-                        сoffee1.Аdditives(1, countSyrope);
+                        countSyrup = UInt16.Parse(Console.ReadLine());
+                        сoffee1.Аdditives(1, countSyrup);
                     }
                     if (additives == 2)
                     {
@@ -145,8 +145,8 @@ namespace dz
                     if (additives == 3)
                     {
                         Console.WriteLine("Сколько порций сиропа?");
-                        countSyrope = UInt16.Parse(Console.ReadLine());
-                        сoffee1.Аdditives(1, countSyrope);
+                        countSyrup = UInt16.Parse(Console.ReadLine());
+                        сoffee1.Аdditives(1, countSyrup);
 
                         Console.WriteLine("Сколько порций эспрессо?");
                         countEspresso = UInt16.Parse(Console.ReadLine());
