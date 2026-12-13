@@ -17,7 +17,7 @@ namespace dz
             protected uint syrope;
             protected uint espresso;
             public abstract void PrintInfo();
-            public abstract void Аdditives(byte view, byte count);
+            public abstract void Аdditives(ushort view, ushort count);
 
         }
 
@@ -43,7 +43,7 @@ namespace dz
                 if (syrope == 0 && espresso == 0)
                     Console.WriteLine($"Информация о кофе\nНазвание: {name}\nЦена: {price}\nКалорийность: {standardCalories}");
             }
-            public override void Аdditives(byte view, byte count)
+            public override void Аdditives(ushort view, ushort count)
             {
                 if (view == 1)
                 {
@@ -82,7 +82,7 @@ namespace dz
                 if (syrope == 0 && espresso == 0)
                     Console.WriteLine($"Информация о кофе\nНазвание: {name}\nЦена: {price}\nКалорийность: {standardCalories}");
             }
-            public override void Аdditives(byte view, byte count)
+            public override void Аdditives(ushort view, ushort count)
             {
                 if (view == 1)
                 {
@@ -104,12 +104,11 @@ namespace dz
             {
                 Console.Clear();
                 Console.ForegroundColor = ConsoleColor.Green;
-                byte countSyrope = 0, countEspresso = 0;
-                int answer, additives;
+                ushort countSyrope = 0, countEspresso = 0, answer, additives;
                 string answerАdditives;
                 Coffee сoffee1 = null;
                 Console.WriteLine("Здравствуйте, какое кофе вы хотите?\n1.Раф \n2.Латте");
-                answer = Byte.Parse(Console.ReadLine());
+                answer = UInt16.Parse(Console.ReadLine());
                 if (answer == 1)
                 {
                     сoffee1 = new Raf();
@@ -130,27 +129,27 @@ namespace dz
                 if (answerАdditives == "да")
                 {
                     Console.WriteLine("Какую добавку хотите?\n1.Cироп \n2.Эспрессо \n3.Сироп и эспрессо");
-                    additives = countSyrope = Byte.Parse(Console.ReadLine());
+                    additives = UInt16.Parse(Console.ReadLine());
                     if (additives == 1)
                     {
                         Console.WriteLine("Сколько порций сиропа?");
-                        countSyrope = Byte.Parse(Console.ReadLine());
+                        countSyrope = UInt16.Parse(Console.ReadLine());
                         сoffee1.Аdditives(1, countSyrope);
                     }
                     if (additives == 2)
                     {
                         Console.WriteLine("Сколько порций эспрессо?");
-                        countEspresso = Byte.Parse(Console.ReadLine());
+                        countEspresso = UInt16.Parse(Console.ReadLine());
                         сoffee1.Аdditives(2, countEspresso);
                     }
                     if (additives == 3)
                     {
                         Console.WriteLine("Сколько порций сиропа?");
-                        countSyrope = Byte.Parse(Console.ReadLine());
+                        countSyrope = UInt16.Parse(Console.ReadLine());
                         сoffee1.Аdditives(1, countSyrope);
 
                         Console.WriteLine("Сколько порций эспрессо?");
-                        countEspresso = Byte.Parse(Console.ReadLine());
+                        countEspresso = UInt16.Parse(Console.ReadLine());
                         сoffee1.Аdditives(2, countEspresso);
                     }
                     Console.WriteLine("\nВаш кофе c добавками");
